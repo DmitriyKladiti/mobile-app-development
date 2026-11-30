@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>ДЗ: Kotlin — переменные, типы, ввод/вывод</title>
+<style>
+  :root {
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --ink: #1e2430;
+    --muted: #5b6472;
+    --accent: #6c4bf6;
+    --accent-soft: #efeaff;
+    --code-bg: #1e2430;
+    --code-ink: #e8ecf5;
+    --border: #e2e5ee;
+    --green: #16a34a;
+    --amber: #d97706;
+    --red: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+
+  header.hero {
+    background: linear-gradient(135deg, #6c4bf6 0%, #a685ff 100%);
+    color: #fff;
+    padding: 28px 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(108, 75, 246, .25);
+    margin-bottom: 24px;
+  }
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    line-height: 1.25;
+  }
+  header.hero p { margin: 0; opacity: .95; font-size: 15px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .meta span {
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(20, 30, 60, .04);
+  }
+
+  h2 {
+    font-size: 18px;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .tag {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: .2px;
+  }
+  .tag.easy { background: #dcfce7; color: var(--green); }
+  .tag.mid  { background: #fef3c7; color: var(--amber); }
+  .tag.hard { background: #fee2e2; color: var(--red); }
+  .tag.time { background: #e0e7ff; color: #4338ca; }
+
+  p { margin: 8px 0; }
+  ul { margin: 8px 0 8px 20px; padding: 0; }
+  li { margin: 4px 0; }
+
+  code.inline {
+    background: #eef0f6;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+    font-size: 13.5px;
+    color: #4338ca;
+  }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    padding: 14px 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin: 10px 0;
+  }
+  pre .c { color: #7a8497; }   /* комментарий */
+  pre .s { color: #a5f3a0; }   /* строка */
+  pre .k { color: #c4a7ff; }   /* ключевое слово */
+  pre .n { color: #ffd28a; }   /* число */
+
+  .sample {
+    background: #f6f7fb;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 13px;
+    color: #2b3240;
+    white-space: pre-wrap;
+    margin: 10px 0;
+  }
+
+  .hint {
+    background: #fffbea;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #7c5a00;
+    margin: 10px 0;
+  }
+  .hint strong { color: #5c4400; }
+
+  details {
+    margin-top: 10px;
+    background: #f8f9fd;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+  }
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 14px;
+    padding: 4px 0;
+    outline: none;
+  }
+  details[open] summary { margin-bottom: 6px; }
+  details p, details ul { font-size: 14px; }
+
+  footer {
+    margin-top: 28px;
+    padding: 18px 22px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  footer h3 { margin: 0 0 8px; color: var(--ink); font-size: 16px; }
+  .checklist { list-style: none; margin: 6px 0 0; padding: 0; }
+  .checklist li::before {
+    content: "☐ ";
+    color: var(--accent);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Домашнее задание №1<br>Kotlin: переменные, типы, ввод/вывод</h1>
+    <p>Отработка материала урока. Уровень сложности — от базового к мини-программе.</p>
+    <div class="meta">
+      <span>⏱ 40–50 минут</span>
+      <span>📋 10 задач</span>
+      <span>💻 Консоль / play.kotlinlang.org</span>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>📌 Правила сдачи</h2>
+    <ul>
+      <li>Каждую задачу оформляйте <strong>отдельным файлом</strong> или отдельной функцией с комментарием-заголовком (номер задачи + краткое описание).</li>
+      <li>По умолчанию используйте <code class="inline">val</code>. Меняйте на <code class="inline">var</code> только там, где значение действительно меняется.</li>
+      <li>Ввод — через <code class="inline">readln()</code>. Для чисел обязательно <code class="inline">toIntOrNull()</code> / <code class="inline">toDoubleOrNull()</code>, если по условию требуется защита от некорректного ввода.</li>
+      <li>Вывод — через интерполяцию <code class="inline">"$x"</code> или <code class="inline">"${выражение}"</code>; для чисел с точностью — <code class="inline">"%.2f".format(x)</code>.</li>
+    </ul>
+  </div>
+
+  <!-- ЗАДАЧА 1 -->
+  <div class="card">
+    <h2><span class="num">1</span> Профиль студента <span class="tag easy">easy</span> <span class="tag time">~3 мин</span></h2>
+    <p>Объявите переменные с правильными типами и выведите профиль.</p>
+    <ul>
+      <li>имя — строка, <em>неизменяемая</em>;</li>
+      <li>возраст — целое;</li>
+      <li>средний балл — дробное;</li>
+      <li>отчислен — логическое значение <code class="inline">false</code>;</li>
+      <li>курс — целое, <em>изменяемое</em> (потом увеличиваем на 1).</li>
+    </ul>
+    <p>После объявления увеличите курс на 1 и выведите:</p>
+    <div class="sample">Студент: Анна | Возраст: 19 | Средний балл: 4.75 | Курс: 2 | Отчислен: false</div>
+    <div class="hint"><strong>Подсказка.</strong> Для среднего балла хватит <code class="inline">Double</code>. Проверьте: попытка переприсвоить имя должна давать ошибку компиляции — допишите такую строку и убедитесь, затем закомментируйте.</div>
+  </div>
+
+  <!-- ЗАДАЧА 2 -->
+  <div class="card">
+    <h2><span class="num">2</span> Что выведет? <span class="tag mid">mid</span> <span class="tag time">~4 мин</span></h2>
+    <p>Не запуская код, предскажите вывод. Затем запустите и сверьте.</p>
+<pre><span class="k">fun</span> main() {
+    <span class="k">val</span> a = <span class="n">10</span>
+    <span class="k">val</span> b = <span class="n">4</span>
+    <span class="k">val</span> c = a / b
+    <span class="k">val</span> d = a / b.toDouble()
+    <span class="k">val</span> e = <span class="s">"10"</span> + <span class="n">4</span>
+    <span class="k">val</span> f = <span class="n">10</span> + <span class="s">"4"</span>
+    println(<span class="s">"$c | $d | $e | $f"</span>)
+}</pre>
+    <p>В комментарии к задаче объясните <strong>одной строкой</strong> каждое значение: почему именно такое.</p>
+    <details>
+      <summary>Ключ к разбору (после попытки)</summary>
+      <p><code class="inline">a / b</code> — целочисленное деление, даёт <code class="inline">2</code>. Если один из операндов <code class="inline">Double</code>, результат <code class="inline">Double</code>: <code class="inline">2.5</code>. Первый операнд-строка — конкатенация: <code class="inline">"104"</code>. Первый операнд-число — тоже конкатенация в Kotlin: <code class="inline">"104"</code>. Итог: <code class="inline">2 | 2.5 | 104 | 104</code>.</p>
+    </details>
+  </div>
+
+  <!-- ЗАДАЧА 3 -->
+  <div class="card">
+    <h2><span class="num">3</span> Обмен значений <span class="tag easy">easy</span> <span class="tag time">~3 мин</span></h2>
+    <p>Заведите два <code class="inline">var</code>: <code class="inline">x = 5</code>, <code class="inline">y = 12</code>. Поменяйте их значения местами <strong>без третьей переменной</strong>.</p>
+    <p>Выведите:</p>
+    <div class="sample">До:    x=5, y=12
+После: x=12, y=5</div>
+    <div class="hint"><strong>Подсказка.</strong> В Kotlin есть трюк с <code class="inline">Pair</code> и деструктуризацией: <code class="inline">val (a, b) = ...</code>. Но можно и через временную переменную — тогда объясните в комментарии, почему это <em>тоже</em> допустимо.</div>
+  </div>
+
+  <!-- ЗАДАЧА 4 -->
+  <div class="card">
+    <h2><span class="num">4</span> Минуты → часы и минуты <span class="tag easy">easy</span> <span class="tag time">~4 мин</span></h2>
+    <p>Прочитайте целое число минут. Выведите в формате <code class="inline">H ч M мин</code>. Если остаток — 0, слово «мин» не выводите.</p>
+    <div class="sample">Ввод:  135
+Вывод: 2 ч 15 мин
+
+Ввод:  120
+Вывод: 2 ч</div>
+    <div class="hint"><strong>Подсказка.</strong> Часы — это <code class="inline">total / 60</code>, минуты — <code class="inline">total % 60</code>. Остаток проверяйте через <code class="inline">if</code>.</div>
+  </div>
+
+  <!-- ЗАДАЧА 5 -->
+  <div class="card">
+    <h2><span class="num">5</span> Безопасное чтение суммы <span class="tag mid">mid</span> <span class="tag time">~5 мин</span></h2>
+    <p>Прочитайте сумму покупки. Пользователь может ввести:</p>
+    <ul>
+      <li>целое число — <code class="inline">1500</code>;</li>
+      <li>дробное с точкой — <code class="inline">1500.50</code>;</li>
+      <li>дробное с <em>запятой</em> — <code class="inline">1500,50</code>;</li>
+      <li>мусор — <code class="inline">abc</code> или пустую строку.</li>
+    </ul>
+    <p>Программа должна во всех случаях отработать <strong>без падения</strong> и вывести итог с НДС 20 % с двумя знаками:</p>
+    <div class="sample">Сумма: 1500.50 ₽
+НДС:   300.10 ₽
+Итого: 1800.60 ₽</div>
+    <p>При некорректном вводе — одна строка <code class="inline">Ошибка: введите число</code> и завершение.</p>
+    <div class="hint"><strong>Подсказка.</strong> <code class="inline">.replace(',', '.')</code> → <code class="inline">.toDoubleOrNull()</code> → проверка на <code class="inline">null</code>.</div>
+  </div>
+
+  <!-- ЗАДАЧА 6 -->
+  <div class="card">
+    <h2><span class="num">6</span> Стоимость поездки <span class="tag mid">mid</span> <span class="tag time">~5 мин</span></h2>
+    <p>Прочитайте три числа: расстояние в км (дробное), расход на 100 км (дробное), цена литра топлива (дробное).</p>
+    <p>Вычислите и выведите:</p>
+    <ul>
+      <li>сколько литров уйдёт на поездку;</li>
+      <li>итоговую стоимость;</li>
+      <li>стоимость в расчёте на 1 км.</li>
+    </ul>
+    <p>Все значения — с двумя знаками после запятой.</p>
+    <div class="sample">Расстояние: 250.5 км
+Расход: 7.2 л на 100 км
+Цена литра: 62.30 ₽
+
+Потребуется: 18.04 л
+Стоимость:   1123.49 ₽
+За 1 км:      4.48 ₽</div>
+    <div class="hint"><strong>Подсказка.</strong> Литры = <code class="inline">distance * consumption / 100</code>. Не забудьте про <code class="inline">.format("%.2f")</code>.</div>
+  </div>
+
+  <!-- ЗАДАЧА 7 -->
+  <div class="card">
+    <h2><span class="num">7</span> «Красивое» число <span class="tag mid">mid</span> <span class="tag time">~5 мин</span></h2>
+    <p>Прочитайте целое положительное число от 0 до 9999. Выведите:</p>
+    <ul>
+      <li>его длину (количество цифр);</li>
+      <li>сумму цифр;</li>
+      <li>число в обратном порядке без ведущих нулей (например, из <code class="inline">1200</code> получится <code class="inline">21</code>).</li>
+    </ul>
+    <div class="sample">Ввод:  1200
+Вывод: Цифр: 4 | Сумма цифр: 3 | Обратное: 21</div>
+    <div class="hint"><strong>Подсказка.</strong> Строковый путь короче: <code class="inline">n.toString()</code>, затем <code class="inline">.length</code>, <code class="inline">.reversed()</code>, <code class="inline">.toInt()</code>. Но попробуйте и чисто числовой путь через <code class="inline">% 10</code> и <code class="inline">/ 10</code> в цикле <code class="inline">while</code>. Выберите один и обоснуйте выбор в комментарии.</div>
+  </div>
+
+  <!-- ЗАДАЧА 8 -->
+  <div class="card">
+    <h2><span class="num">8</span> Безопасный курс валют <span class="tag hard">hard</span> <span class="tag time">~6 мин</span></h2>
+    <p>Пользователь вводит сумму в рублях и курс доллара. Обе величины — дробные, могут быть введены с запятой. Программа:</p>
+    <ol>
+      <li>проверяет, что оба значения <strong>больше нуля</strong>;</li>
+      <li>считает сумму в долларах и сумму в евро (курс евро = курс доллара × 1.08);</li>
+      <li>выводит результат с двумя знаками.</li>
+    </ol>
+    <p>При любом некорректном вводе (не число, ≤ 0, пустая строка) — <strong>одно</strong> сообщение об ошибке и завершение:</p>
+    <div class="sample">Ввод: 10000
+Курс: 90
+
+Сумма в ₽:   10000.00
+В долларах:  111.11 $
+В евро:      102.88 €</div>
+    <div class="hint"><strong>Подсказка.</strong> Удобно использовать <code class="inline">error("сообщение")</code> или ранний <code class="inline">return</code>. Сравнение с <code class="inline">null</code> и проверка <code class="inline">≤ 0</code> объединяются в одно <code class="inline">if</code> через <code class="inline">||</code>.</div>
+  </div>
+
+  <!-- ЗАДАЧА 9 -->
+  <div class="card">
+    <h2><span class="num">9</span> Мини-анкета с проверкой <span class="tag hard">hard</span> <span class="tag time">~6 мин</span></h2>
+    <p>Программа спрашивает три вещи и печатает анкету. Все поля обязательны.</p>
+    <ul>
+      <li><strong>Имя</strong> — непустая строка после <code class="inline">.trim()</code>. Если пусто — «Ошибка: имя обязательно».</li>
+      <li><strong>Год рождения</strong> — целое. Если не число или вне диапазона <code class="inline">[1900, 2024]</code> — «Ошибка: некорректный год».</li>
+      <li><strong>Город</strong> — непустая строка. Если пусто — «Ошибка: город обязателен».</li>
+    </ul>
+    <p>Если все поля валидны, посчитайте возраст (текущий год — 2024) и выведите:</p>
+    <div class="sample">=== АНКЕТА ===
+Имя:    Анна
+Возраст: 25 лет (2000 г.)
+Город:  Москва</div>
+    <div class="hint"><strong>Подсказка.</strong> Проверяйте <strong>сразу после ввода</strong> и делайте ранний <code class="inline">return</code> с сообщением об ошибке — это чище, чем собирать флаги. Обратите внимание: <code class="inline">2024 - 2000</code> — это <code class="inline">Int</code>, всё в порядке.</div>
+  </div>
+
+  <!-- ЗАДАЧА 10 -->
+  <div class="card">
+    <h2><span class="num">10</span> Чек за кофе <span class="tag hard">hard</span> <span class="tag time">~8 мин</span></h2>
+    <p>Финальная мини-программа. Спросите:</p>
+    <ol>
+      <li>название напитка (строка, может содержать пробелы);</li>
+      <li>цену за чашку (дробное, с точкой или запятой);</li>
+      <li>количество чашек (целое);</li>
+      <li>чаевые в процентах (целое, от 0 до 30).</li>
+    </ol>
+    <p>Выведите чек шириной 32 символа с точками между товаром и суммой, по образцу:</p>
+    <div class="sample">==============================
+Кофе капучино........... 750.00
+Чашек: 3 x 250.00
+Сумма: ................. 750.00
+Чаевые (10%): ............ 75.00
+==============================
+ИТОГО: .................. 825.00
+==============================</div>
+    <p>Требования:</p>
+    <ul>
+      <li>все денежные значения — с двумя знаками;</li>
+      <li>при некорректном вводе — понятное сообщение и выход;</li>
+      <li>чаевые вне диапазона 0..30 — считаем ошибкой ввода;</li>
+      <li>строку из точек стройте программно: <code class="inline">".".repeat(n)</code>, где <code class="inline">n</code> — остаток от ширины минус длина левой и правой частей;</li>
+      <li>если название длиннее 20 символов, обрежьте его до 18 и добавьте <code class="inline">..</code> в конце.</li>
+    </ul>
+    <div class="hint"><strong>Подсказка.</strong> Заведите helper-функцию <code class="inline">line(left: String, right: String, width: Int = 32): String</code>, которая строит одну строку чека. Это избавит от пяти копий одинакового кода. Остальное — прямая арифметика.</div>
+  </div>
+
+  <footer>
+    <h3>✅ Чек-лист перед сдачей</h3>
+    <ul class="checklist">
+      <li>Все 10 задач компилируются и запускаются без правок.</li>
+      <li>Ни в одной задаче нет непроверенного <code class="inline">toInt()</code> / <code class="inline">toDouble()</code> там, где по условию требуется защита от мусора.</li>
+      <li>По умолчанию используется <code class="inline">val</code>; <code class="inline">var</code> — только для реально изменяемых значений.</li>
+      <li>Все денежные значения выводятся с двумя знаками через <code class="inline">"%.2f".format(...)</code>.</li>
+      <li>В задаче 2 в комментарии объяснено, почему <code class="inline">10 / 4 == 2</code>, а <code class="inline">10 / 4.0 == 2.5</code>.</li>
+      <li>В задаче 7 обоснован выбор строкового или числового подхода.</li>
+      <li>Задача 10 использует helper-функцию, а не копипаст.</li>
+    </ul>
+    <p style="margin-top:14px"><strong>Критерии оценки:</strong> 8–10 задач — «отлично», 6–7 — «хорошо», 4–5 — «удовлетворительно». Задачи 1–4 обязательны для зачёта, 5–10 — для высокой оценки.</p>
+  </footer>
+
+</div>
+</body>
+</html>
