@@ -25,7 +25,7 @@ fun main() {
 ```
 ### Вывод:
 
-![](/lesson_02/img/1.png)
+![](/Kotlin/homework/lesson_02/img/1.png)
 
 ---
 
@@ -48,11 +48,11 @@ fun main() {
 ```
 ### Вывод:
 
-![](/lesson_02/img/2.png)
+![](/Kotlin/homework/lesson_02/img/2.png)
 
 При знаминателе = 0:
 
-![](/lesson_02/img/2_1.png)
+![](/Kotlin/homework/lesson_02/img/2_1.png)
 
 ---
 
@@ -82,11 +82,11 @@ fun main() {
 
 ### Вывод:
 
-![](/lesson_02/img/3.png)
+![](/Kotlin/homework/lesson_02/img/3.png)
 
 При некоректной дате:
 
-![](/lesson_02/img/3_1.png)
+![](/Kotlin/homework/lesson_02/img/3_1.png)
 
 
 ---
@@ -123,7 +123,7 @@ fun main() {
 (3.0, 5.0, 4.0)
 ```
 
-![](/lesson_02/img/4.png)
+![](/Kotlin/homework/lesson_02/img/4.png)
 
 ---
 
@@ -147,7 +147,7 @@ fun main() {
 
 ### Вывод:
 
-![](/lesson_02/img/5.png)
+![](/Kotlin/homework/lesson_02/img/5.png)
 
 ---
 
@@ -172,9 +172,9 @@ fun main() {
 
 ### Вывод:
 
-![](/lesson_02/img/6.png)
+![](/Kotlin/homework/lesson_02/img/6.png)
 
-![](/lesson_02/img/6_1.png)
+![](/Kotlin/homework/lesson_02/img/6_1.png)
 
 ---
 
@@ -214,6 +214,6 @@ fun main() {
 (500.0, true)
 ```
 
-![](/lesson_02/img/7.png)
+![](/Kotlin/homework/lesson_02/img/7.png)
 
 ---

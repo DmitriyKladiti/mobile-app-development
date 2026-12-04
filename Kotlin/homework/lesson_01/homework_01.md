@@ -12,11 +12,11 @@
 
 ## Вывод:
 
-![](/lesson_01/img/1.png)
+![](/Kotlin/homework/lesson_01/img/1.png)
 
 Вывод при попытке изменить val:
 
-![](/lesson_01/img/1_1.png)
+![](/Kotlin/homework/lesson_01/img/1_1.png)
 
 ## Задание 2 Что выведет?
 
@@ -39,11 +39,11 @@ fun main() {
 Ошибка возникает при попытке приобразовать строку в число 10 + "4".
 Ожидаемый вывод: 2; 2.5; 104
 
-![](/lesson_01/img/2.png)
+![](/Kotlin/homework/lesson_01/img/2.png)
 
 Вывод в консоль:
 
-![](/lesson_01/img/2_1.png)
+![](/Kotlin/homework/lesson_01/img/2_1.png)
 
 ## Задание 3 Обмен значений
 
@@ -57,7 +57,7 @@ fun main() {
 
 ## Вывод:
 
-![](/lesson_01/img/3.png)
+![](/Kotlin/homework/lesson_01/img/3.png)
 
 ## Задание 4 Минуты → часы и минуты
 
@@ -70,9 +70,9 @@ fun main() {
 
 ## Вывод:
 
-![](/lesson_01/img/4.png)
+![](/Kotlin/homework/lesson_01/img/4.png)
 
-![](/lesson_01/img/4_1.png)
+![](/Kotlin/homework/lesson_01/img/4_1.png)
 
 ## Задание 5 Безопасное чтение суммы
 
@@ -93,11 +93,11 @@ fun main() {
 
 ## Вывод:
 
-![](/lesson_01/img/5.png)
+![](/Kotlin/homework/lesson_01/img/5.png)
 
 Вывод при неверном значении:
 
-![](/lesson_01/img/5_1.png)
+![](/Kotlin/homework/lesson_01/img/5_1.png)
 
 ## Задание 6 Стоимость поездки
 
@@ -122,7 +122,7 @@ fun main() {
 
 ## Вывод:
 
-![](/lesson_01/img/6.png)
+![](/Kotlin/homework/lesson_01/img/6.png)
 
 ## Задание 7 «Красивое» число
 
@@ -137,7 +137,7 @@ fun main() {
 ```
 ## Вывод:
 
-![](/lesson_01/img/7.png)
+![](/Kotlin/homework/lesson_01/img/7.png)
 
 ## Задача 8 Безопасный курс валют
 
@@ -160,11 +160,11 @@ fun main() {
 
 ## Вывод: 
 
-![](/lesson_01/img/8.png)
+![](/Kotlin/homework/lesson_01/img/8.png)
 
 Вывод при значении меньше нуля:
 
-![](/lesson_01/img/8_1.png)
+![](/Kotlin/homework/lesson_01/img/8_1.png)
 
 ## Задача 9 Мини-анкета с проверкой
 
@@ -184,13 +184,13 @@ fun main() {
 
 ## Вывод: 
 
-![](/lesson_01/img/9.png)
+![](/Kotlin/homework/lesson_01/img/9.png)
 
 Вывод при пустой строке:
 
-![](/lesson_01/img/9_1.png)
+![](/Kotlin/homework/lesson_01/img/9_1.png)
 
 Вывод при некорректном годе:
 
-![](/lesson_01/img/9_2.png)
+![](/Kotlin/homework/lesson_01/img/9_2.png)
 

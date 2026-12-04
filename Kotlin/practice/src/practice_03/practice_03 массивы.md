@@ -20,7 +20,7 @@ fun main() {
 
 ## Вывод:
 
-![](/practice/src/practice_03/img/1.png)
+![](/Kotlin/practice/src/practice_03/img/1.png)
 
 ### Задание 2. Сумма и среднее · перебор + `sum`/`average` · easy
 
@@ -46,4 +46,4 @@ fun main() {
 
 ## Вывод:
 
-![](/practice/src/practice_03/img/2.png)
+![](/Kotlin/practice/src/practice_03/img/2.png)
